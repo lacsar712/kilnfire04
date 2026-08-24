@@ -25,7 +25,20 @@ func (b *TripBreaker) Fail() {
 	}
 }
 
+// ResetStreak 合闸：清零跨班驻留的失败计数并把断路器合回通路状态。
+// 末班温区 reconcile 成功后必须调用，否则上一班累积的 failure streak 会驻留，
+// 接班后一次 DCS 读超时即可把计数顶过 limit 误开 breaker。
+func (b *TripBreaker) ResetStreak() {
+	b.mu.Lock()
+	defer b.mu.Unlock()
+	b.failures = 0
+	b.open = false
+}
+
+// Success 是 RecordOutcome 在无错误时回调的恢复入口。
+// 复用 ResetStreak 完成清零与合闸，保证一次成功即复位驻留计数。
 func (b *TripBreaker) Success() {
+	b.ResetStreak()
 }
 
 func (b *TripBreaker) Open() bool {

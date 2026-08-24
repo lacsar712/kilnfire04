@@ -1,0 +1,12 @@
+﻿{
+    "tag":  "main",
+    "session_id":  "1d5b0970-56c7-4300-88bf-2c0bc1877907",
+    "jsonl":  "C:\\Users\\lacsa\\.claude\\projects\\D--go-data-claude-run-bug609-kilnfire04-main\\1d5b0970-56c7-4300-88bf-2c0bc1877907.jsonl",
+    "exit_code":  {
+                      "value":  0,
+                      "PSComputerName":  "localhost",
+                      "RunspaceId":  "e4688894-cb97-4bb9-9972-2419a60bbcc2",
+                      "PSShowComputerName":  false
+                  },
+    "out":  "D:\\go-data-claude-run\\bug609-kilnfire04-main\\_claude_main.out.txt"
+}
